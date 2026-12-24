@@ -1,4 +1,13 @@
-export const products = [
+export type Product = {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  stock: number;
+  description?: string;
+};
+
+export const products: Product[] = [
   {
     id: 1,
     name: "Kopi Arabika",
@@ -6,7 +15,7 @@ export const products = [
     price: 45000,
     stock: 20,
     description:
-      "Kopi Arabika adalah jenis kopi yang memiliki rasa yang lebih halus dan aroma yang lebih kompleks dibandingkan dengan kopi Robusta. Cocok untuk dinikmati di pagi hari.",
+      "Kopi Arabika memiliki rasa yang halus dan aroma yang kompleks.",
   },
   {
     id: 2,
@@ -15,7 +24,7 @@ export const products = [
     price: 25000,
     stock: 0,
     description:
-      "Teh Hijau adalah minuman yang terbuat dari daun teh yang tidak melalui proses fermentasi. Teh ini kaya akan antioksidan dan memiliki banyak manfaat untuk kesehatan.",
+      "Teh hijau merupakan minuman yang terbuat dari daun teh.",
   },
   {
     id: 3,
@@ -24,6 +33,6 @@ export const products = [
     price: 18000,
     stock: 50,
     description:
-      "Gula Aren adalah gula yang dihasilkan dari kelapa sawit dan memiliki rasa yang lebih khas dan nutrisi yang lebih tinggi.",
+      "Gula aren memiliki rasa manis yang khas.",
   },
 ];

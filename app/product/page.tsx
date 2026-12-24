@@ -1,22 +1,18 @@
-import React from "react";
-import ProductCard from "../components/ProductCard";
-import { products } from "../data/products";
+import Navbar from '../components/Navbar';
+import BackButton from '../components/BackButton';
+import ProductManager from '../components/ProductManager';
+import { products } from '../data/products';
 
-export default function Home() {
+export default function ProductPage() {
   return (
-    <main className="p-8">
-      <div className="grid gap-4">
-        {products.map((p) => (
-          <ProductCard
-            key={p.id}
-            name={p.name}
-            category={p.category}
-            price={p.price}
-            stock={p.stock}
-            description={p?.description || ""}
-          />
-        ))}
+    <>
+      <Navbar />
+
+      <ProductManager initial={products} />
+
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <BackButton />
       </div>
-    </main>
+    </>
   );
 }

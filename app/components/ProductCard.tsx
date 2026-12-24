@@ -1,12 +1,24 @@
-import React from "react";
+'use client';
+
+import {
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Typography,
+} from '@mui/material';
+
+import Link from 'next/link';
 
 export default function ProductCard({
+  id,
   name,
   price,
   stock,
   description,
   category,
 }: {
+  id?: string | number;
   name: string;
   price: number;
   stock: number;
@@ -14,26 +26,48 @@ export default function ProductCard({
   category?: string;
 }) {
   return (
-    <div className="border rounded p-4">
-      <div className="flex items-center gap-2">
-        <h3 className="font-bold">{name}</h3>
+    <Card variant="outlined">
+      <CardContent className="flex flex-col gap-2">
 
-        {stock === 0 && (
-          <span className="text-xs bg-red-100 text-red-600 px-2 py-1 rounded">
-            Habis
-          </span>
+        <Typography variant="h6">
+          {name}
+        </Typography>
+
+        {category && (
+          <Typography variant="body2" color="text.secondary">
+            {category}
+          </Typography>
         )}
-      </div>
 
-      {category && (
-        <span className="inline-block mt-2 text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded">
-          {category}
-        </span>
-      )}
+        <Typography>
+          Rp {price.toLocaleString('id-ID')}
+        </Typography>
 
-      <p className="mt-2">{description}</p>
-      <p>Rp {price.toLocaleString("id-ID")}</p>
-      <p>Stok: {stock}</p>
-    </div>
+        {description && (
+          <Typography variant="body2">
+            {description}
+          </Typography>
+        )}
+
+        <Chip
+          size="small"
+          className="w-fit"
+          label={stock > 0 ? `Stok: ${stock}` : 'Habis'}
+          color={stock > 0 ? 'success' : 'error'}
+        />
+
+        {id !== undefined && (
+          <Button
+            component={Link}
+            href={`/product/${id}`}
+            variant="contained"
+            size="small"
+          >
+            Detail
+          </Button>
+        )}
+
+      </CardContent>
+    </Card>
   );
 }
