@@ -3,13 +3,15 @@ import Jam from './Jam';
 
 export default function Navbar() {
   return (
-    <header className="bg-white shadow-md">
-      <nav className="max-w-6xl mx-auto px-6 py-4 flex flex-wrap justify-between items-center gap-4">
+    <header className="w-full bg-white shadow-md">
+      <nav className="w-full px-6 md:px-10 lg:px-12 py-4 flex flex-wrap justify-between items-center gap-4">
 
+        {/* Logo */}
         <Link href="/" className="text-xl font-bold text-blue-700">
           Manajemen Produk
         </Link>
 
+        {/* Menu Navigasi */}
         <div className="flex flex-wrap items-center gap-5">
 
           <Link href="/" className="hover:text-blue-600">

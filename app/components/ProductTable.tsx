@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   Button,
@@ -10,9 +10,9 @@ import {
   TableHead,
   TableRow,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 
-import type { Product } from '../data/products';
+import type { Product } from "../data/products";
 
 type Props = {
   items: Product[];
@@ -53,15 +53,14 @@ export default function ProductTable({ items, onDelete }: Props) {
                   <TableCell>{p.category}</TableCell>
 
                   <TableCell align="right">
-                    Rp {p.price.toLocaleString('id-ID')}
+                    {p.priceFormatted ??
+                      `Rp ${p.price.toLocaleString("id-ID")}`}
                   </TableCell>
 
-                  <TableCell align="right">
-                    {p.stock}
-                  </TableCell>
+                  <TableCell align="right">{p.stock}</TableCell>
 
                   <TableCell align="center">
-                    {p.stock > 0 ? 'Tersedia' : 'Habis'}
+                    {p.stock > 0 ? "Tersedia" : "Habis"}
                   </TableCell>
 
                   <TableCell align="center">

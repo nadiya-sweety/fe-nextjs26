@@ -1,12 +1,15 @@
+// Tipe data produk Pertemuan 11
 export type Product = {
   id: number;
   name: string;
   category: string;
   price: number;
+  priceFormatted?: string;
   stock: number;
   description?: string;
 };
 
+// Data produk statis untuk halaman detail lama
 export const products: Product[] = [
   {
     id: 1,
@@ -36,3 +39,34 @@ export const products: Product[] = [
       "Gula aren memiliki rasa manis yang khas.",
   },
 ];
+
+// Tipe data produk dari API Laravel Pertemuan 12
+export type ApiProduct = {
+  id: number;
+  name: string;
+  sku: string;
+  harga: string;
+  harga_formatted: string;
+  stok: number;
+  category: {
+    id: number;
+    name: string;
+  } | null;
+};
+
+// Tipe response pagination API Laravel
+export type Paginated<T> = {
+  data: T[];
+  links: {
+    first: string | null;
+    last: string | null;
+    prev: string | null;
+    next: string | null;
+  };
+  meta: {
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+  };
+};
